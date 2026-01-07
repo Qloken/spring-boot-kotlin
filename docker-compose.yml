@@ -1,0 +1,41 @@
+# Docker Compose設定ファイル
+# PostgreSQLデータベースをコンテナとして起動します
+
+services:
+  # PostgreSQLサービスの定義
+  postgres:
+    # 使用するDockerイメージ（PostgreSQL 16系の最新版）
+    image: postgres:16-alpine
+
+    # コンテナ名（docker psで表示される名前）
+    container_name: todo-postgres
+
+    # 環境変数でデータベースの初期設定を行う
+    environment:
+      # データベースの管理者パスワード
+      POSTGRES_PASSWORD: password
+      # 作成するデータベース名
+      POSTGRES_DB: tododb
+      # データベースのユーザー名
+      POSTGRES_USER: todouser
+
+    # ポートマッピング（ホスト:コンテナ）
+    # ホストマシンの5432番ポートをコンテナの5432番ポートに接続
+    ports:
+      - "5432:5432"
+
+    # データの永続化
+    # コンテナを削除してもデータが消えないようにする
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    # ヘルスチェック - データベースが正常に起動したか確認
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U todouser -d tododb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+# ボリュームの定義（データ永続化用）
+volumes:
+  postgres_data:

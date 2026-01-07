@@ -1,0 +1,45 @@
+# Spring Bootアプリケーション設定ファイル
+# YAML形式で階層的に設定を記述できます
+
+spring:
+  # アプリケーション名
+  application:
+    name: todo-app
+
+  # データソース設定（PostgreSQL接続情報）
+  datasource:
+    # JDBC接続URL
+    # jdbc:postgresql://ホスト:ポート/データベース名
+    url: jdbc:postgresql://localhost:5432/tododb
+    # 接続ユーザー名（docker-compose.ymlで設定したもの）
+    username: todouser
+    # 接続パスワード
+    password: password
+    # PostgreSQL用JDBCドライバー
+    driver-class-name: org.postgresql.Driver
+
+  # JPA (Java Persistence API) 設定
+  jpa:
+    # Hibernateの設定
+    hibernate:
+      # DDL自動生成の戦略
+      # update: エンティティの変更に応じてテーブルを自動更新
+      # create: 起動時にテーブルを再作成（データが消える）
+      # validate: スキーマの検証のみ（本番環境向け）
+      # none: 何もしない
+      ddl-auto: update
+
+    # Hibernateが実行するSQLをコンソールに表示（デバッグ用）
+    show-sql: true
+
+    properties:
+      hibernate:
+        # SQLを見やすくフォーマットして表示
+        format_sql: true
+        # PostgreSQL用の方言（SQLの生成方法）を指定
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+# サーバー設定
+server:
+  # アプリケーションが待ち受けるポート番号
+  port: 8080
